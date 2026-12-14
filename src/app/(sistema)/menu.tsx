@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IndicadorAoLado } from "@/components/link-status";
 
-type Item = { href: string; nome: string; emBreve?: boolean; soGestao?: boolean };
+type Item = { href: string; nome: string; emBreve?: boolean; soGestao?: boolean; soPedidos?: boolean };
 
 const ITENS: Item[] = [
   { href: "/", nome: "Painel" },
@@ -17,13 +17,14 @@ const ITENS: Item[] = [
   { href: "/treinamentos", nome: "Treinamentos" },
   { href: "/atribuicoes", nome: "Atribuições", soGestao: true },
   { href: "/formacao", nome: "Formação da equipe", soGestao: true },
+  { href: "/pedidos", nome: "Pedidos de materiais", soPedidos: true },
 ];
 
-export default function Menu({ gestor }: { gestor: boolean }) {
+export default function Menu({ gestor, pedidos }: { gestor: boolean; pedidos: boolean }) {
   const caminho = usePathname();
   return (
     <nav aria-label="Menu principal" className="flex flex-col gap-0.5 text-sm">
-      {ITENS.filter((i) => gestor || !i.soGestao).map((i) => {
+      {ITENS.filter((i) => (i.soPedidos ? pedidos : gestor || !i.soGestao)).map((i) => {
         const ativo = i.href === "/" ? caminho === "/" : caminho.startsWith(i.href);
         return (
           <Link
