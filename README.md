@@ -14,6 +14,7 @@ Endereço previsto: **magister.trinitasvillabranca.com.br**
 - **Planos de aula** (etapa 2): cada professor vê as aulas da semana que está planejando, com prazo de envio (quarta-feira anterior) e situação de cada plano. O editor segue o modelo certo para a matéria: modelo padrão (Catecismo, Faça Agora, Nosso objetivo hoje, Estratégias, Quick Check e Fechamento) para todas as matérias, modelo próprio para Música e para Educação Física, e registro de livro e páginas para Leitura, mostra a barra de tempo e a orientação de cada momento, oferece o banco de catecismos e permite salvar rascunho ou enviar para revisão.
 - **Revisão** (coordenação e direção): planos aguardando revisão por turma, aprovação em lote, comentários por momento, pedido de ajustes e lista de quem ainda não enviou.
 - **Depois da aula**: o professor registra se a aula foi dada como planejada, parcialmente ou não foi dada.
+- **Pedidos de materiais** (direção, coordenação e secretaria): encomendas que as famílias fazem pelo formulário do site (`/materiais-2027`), gravadas na tabela `pedidos_materiais`. Mostra itens, total e parcelas do boleto, contato do responsável com link de WhatsApp, filtros por situação e série, troca de situação (novo, confirmado, pago, entregue, cancelado) e planilha para baixar (CSV, um item por linha). O site só consegue inserir pedidos novos; ler e alterar exige login com uma dessas funções.
 
 Próximas etapas: calendário sincronizado, Drive e avisos no Slack.
 
