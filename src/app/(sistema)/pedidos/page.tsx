@@ -225,6 +225,9 @@ export default async function PedidosPage({
                   <BotaoEnviar className="rounded-sm border border-borda px-4 py-2 font-medium hover:bg-cinza-claro">
                     Salvar
                   </BotaoEnviar>
+                  <Link href={`/pedidos/${p.id}`} className="ml-auto px-2 py-2 font-medium text-trinitas-texto underline">
+                    Editar pedido
+                  </Link>
                 </form>
               </li>
             );

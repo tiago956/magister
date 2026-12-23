@@ -31,15 +31,17 @@ export type Pedido = {
   parcelas: number | null;
   observacoes: string | null;
   status: StatusPedido;
+  /** "enviado" quando a confirmação já foi para o e-mail da família. */
+  email_status?: string | null;
+  /** Quando há um aviso de pedido atualizado esperando para sair. */
+  email_atualizar_em?: string | null;
 };
+
+export { MAX_PARCELAS, reais } from "@/lib/pedidos-comum";
 
 /** Quem vê e atualiza os pedidos (o banco confere o mesmo pela política de acesso). */
 export function vePedidos(p: Perfil | null) {
   return !!p && p.ativo && tem(p, "direcao", "coordenacao", "secretaria");
-}
-
-export function reais(v: number | string) {
-  return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 /** Link de WhatsApp a partir do telefone digitado pela família. */
