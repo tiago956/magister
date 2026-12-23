@@ -83,7 +83,7 @@ export default async function CalendarioPage({
 
   // Prazos de planejamento: só em semanas com aula.
   const prazos: Prazo[] = [];
-  if (perfil.funcoes.some((f) => f !== "secretaria") && !tipoSel) {
+  if (perfil.funcoes.some((f) => f !== "secretaria" && f !== "equipe") && !tipoSel) {
     for (let dia = gradeIni; dia <= gradeFim; dia = somarDias(dia, 1)) {
       if (diaDaSemana(dia) !== 2) continue;
       const alvo = somarDias(dia, 5);

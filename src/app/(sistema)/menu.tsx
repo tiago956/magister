@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IndicadorAoLado } from "@/components/link-status";
 
-type Item = { href: string; nome: string; emBreve?: boolean; soGestao?: boolean; soPedidos?: boolean };
+type Item = { href: string; nome: string; emBreve?: boolean; soGestao?: boolean; soPedidos?: boolean; pedagogico?: boolean; soDirecao?: boolean };
 
 const ITENS: Item[] = [
   { href: "/", nome: "Painel" },
-  { href: "/planos", nome: "Planos de aula" },
-  { href: "/diario", nome: "Diário de classe" },
+  { href: "/planos", nome: "Planos de aula", pedagogico: true },
+  { href: "/diario", nome: "Diário de classe", pedagogico: true },
   { href: "/revisao", nome: "Revisão", soGestao: true },
   { href: "/calendario", nome: "Calendário" },
   { href: "/arquivos", nome: "Arquivos" },
@@ -18,13 +18,27 @@ const ITENS: Item[] = [
   { href: "/atribuicoes", nome: "Atribuições", soGestao: true },
   { href: "/formacao", nome: "Formação da equipe", soGestao: true },
   { href: "/pedidos", nome: "Pedidos de materiais", soPedidos: true },
+  { href: "/equipe", nome: "Cadastros da equipe", soDirecao: true },
+  { href: "/meus-dados", nome: "Meus dados" },
 ];
 
-export default function Menu({ gestor, pedidos }: { gestor: boolean; pedidos: boolean }) {
+export default function Menu({
+  gestor,
+  pedidos,
+  pedagogico,
+  direcao,
+}: {
+  gestor: boolean;
+  pedidos: boolean;
+  pedagogico: boolean;
+  direcao: boolean;
+}) {
   const caminho = usePathname();
   return (
     <nav aria-label="Menu principal" className="flex flex-col gap-0.5 text-sm">
-      {ITENS.filter((i) => (i.soPedidos ? pedidos : gestor || !i.soGestao)).map((i) => {
+      {ITENS.filter((i) =>
+        i.soPedidos ? pedidos : i.soDirecao ? direcao : i.pedagogico ? pedagogico : gestor || !i.soGestao,
+      ).map((i) => {
         const ativo = i.href === "/" ? caminho === "/" : caminho.startsWith(i.href);
         return (
           <Link

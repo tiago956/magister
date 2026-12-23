@@ -1,6 +1,6 @@
 import { criarClienteServidor } from "@/lib/supabase/server";
 
-export type Papel = "professor" | "coordenacao" | "direcao" | "secretaria";
+export type Papel = "professor" | "coordenacao" | "direcao" | "secretaria" | "equipe";
 export type ModeloAula = "padrao" | "sete_momentos" | "quatro_momentos" | "artes_musica" | "leitura";
 
 export type Perfil = {
@@ -28,6 +28,7 @@ export const NOME_PAPEL: Record<Papel, string> = {
   coordenacao: "Coordenação",
   direcao: "Direção",
   secretaria: "Secretaria",
+  equipe: "Equipe de gestão",
 };
 
 /** "07:30:00" → "7h30" */
@@ -36,7 +37,12 @@ export function hora(t: string) {
   return `${Number(h)}h${m}`;
 }
 
-export const FUNCOES: Papel[] = ["direcao", "coordenacao", "secretaria", "professor"];
+export const FUNCOES: Papel[] = ["direcao", "coordenacao", "secretaria", "professor", "equipe"];
+
+/** Tem acesso à parte pedagógica (planos, diário). A Equipe de gestão (marketing, zeladoria, recepção) não tem. */
+export function fazPedagogico(p: Pick<Perfil, "funcoes"> | null) {
+  return !!p && p.funcoes.some((f) => f !== "equipe");
+}
 
 /** A pessoa tem esta função (entre todas as que acumula). */
 export function tem(p: Pick<Perfil, "funcoes"> | null, ...f: Papel[]) {

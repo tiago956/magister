@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { ehGestor, nomeFuncoes, perfilAtual } from "@/lib/dados";
+import { ehGestor, fazPedagogico, nomeFuncoes, perfilAtual, tem } from "@/lib/dados";
 import { vePedidos } from "@/lib/pedidos";
 import Menu from "./menu";
 import BotaoEnviar from "@/components/botao-enviar";
@@ -16,7 +16,7 @@ export default async function SistemaLayout({ children }: { children: React.Reac
           <img src="/logo-trinitas.svg" alt="Trinitas Escola Cristã Clássica" width={115} height={40} className="h-10 w-auto self-start" />
           <span className="font-display text-xl font-bold">Magister</span>
         </div>
-        <Menu gestor={ehGestor(perfil)} pedidos={vePedidos(perfil)} />
+        <Menu gestor={ehGestor(perfil)} pedidos={vePedidos(perfil)} pedagogico={fazPedagogico(perfil)} direcao={tem(perfil, "direcao")} />
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-borda px-2 pt-4">
           <div className="flex min-w-0 flex-col text-[13px]">
             <span className="truncate font-semibold">{perfil.nome}</span>
